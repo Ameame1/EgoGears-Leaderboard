@@ -58,9 +58,6 @@
       if (old.w !== bar.style.width) bar.animate([{ width: old.w }, { width: bar.style.width }], opt);
     });
 
-    const nSup = shown.filter(supplement).length, nRank = shown.length - nSup;
-    $("#lbCount").innerHTML = nRank + " ranked configuration" + (nRank === 1 ? "" : "s") + (nSup ? " · " + nSup + " unranked API supplement" + (nSup === 1 ? "" : "s") + " (&dagger;)" : "");
-
     // every category ranked on its own, side by side
     const tiles = $("#lbTiles"); tiles.style.setProperty("--lb", S.color);
     tiles.innerHTML = S.cols.map((c, k) => k === 0 ? "" : "<section class='sheet tile'><h3>" + c[1] + " <small>%</small></h3><ol>" + order(k).map(r => {
